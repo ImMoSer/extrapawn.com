@@ -1,15 +1,15 @@
 <!-- src/views/TheoryEndingSelectionView.vue -->
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
-import { useI18n } from 'vue-i18n'
 import { useTheoryEndingsStore } from '@/stores/theoryEndings.store'
 import {
     THEORY_ENDING_CATEGORIES,
-    type TheoryEndingType,
-    type TheoryEndingDifficulty,
     type TheoryEndingCategory,
+    type TheoryEndingDifficulty,
+    type TheoryEndingType,
 } from '@/types/api.types'
+import { onMounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -197,6 +197,8 @@ onMounted(() => {
 
 .cat-icon {
     font-size: 1.5rem;
+    color: white;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
 }
 
 .cat-name {
