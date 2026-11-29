@@ -204,6 +204,7 @@ const columns = computed<DataTableColumns<ClubPlayer>>(() => {
           tag="a"
           href="https://club.extrapawn.com/xtrapawn/home"
           target="_blank"
+          rel="noopener noreferrer"
           type="primary"
           ghost
           :size="isMobile ? 'medium' : 'large'"

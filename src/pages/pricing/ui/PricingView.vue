@@ -100,6 +100,7 @@ const freeFeatures = [
               tag="a"
               href="https://ko-fi.com/extrapawn"
               target="_blank"
+              rel="noopener noreferrer"
               class="px-7 font-bold"
             >
               <template #icon>

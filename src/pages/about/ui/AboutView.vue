@@ -302,6 +302,7 @@ const techStackItems = [
                 tag="a"
                 href="https://ko-fi.com/extrapawn"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 {{ t('about.author.supportButtonText') }}
               </n-button>
@@ -310,6 +311,7 @@ const techStackItems = [
                 <a
                   href="https://t.me/extrapawn_chat"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-elevated text-xs font-bold text-text-primary no-underline transition-colors hover:bg-brand hover:text-on-brand"
                 >
                   TG
@@ -317,6 +319,7 @@ const techStackItems = [
                 <a
                   href="https://github.com/ImMoSer/extrapawn.com"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-elevated text-xs font-bold text-text-primary no-underline transition-colors hover:bg-brand hover:text-on-brand"
                 >
                   GH

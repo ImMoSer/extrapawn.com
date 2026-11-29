@@ -39,8 +39,15 @@ coverage
 # TypeScript build info
 *.tsbuildinfo
 
-# Documentation folder
+# Documentation folder & internal agent docs
 docs
+service_info.md
+APP_Marketing/
+tech_docs/
+audit/
+datamanagement_ref/
+pdf-forge-exports/
+.antigravitycli/
 swagger.json
 safe-cleanup-analysis.cjs
 safe-to-delete-keys.json

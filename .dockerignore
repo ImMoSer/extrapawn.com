@@ -13,5 +13,6 @@ yarn-error.log*
 pnpm-debug.log*
 README.md
 LICENSE
+service_info.md
 docs
 tests

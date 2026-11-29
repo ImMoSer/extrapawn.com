@@ -3,8 +3,9 @@ FROM nginx:stable-alpine
 # Очищаем дефолтную заглушку Nginx
 RUN rm -rf /usr/share/nginx/html/*
 
-# Копируем страницу техработ и иллюстрацию
+# Копируем страницу техработ, скрипт и иллюстрацию
 COPY maintenance/index.html /usr/share/nginx/html/index.html
+COPY maintenance/maintenance.js /usr/share/nginx/html/maintenance.js
 COPY maintenance/maintenance_art.jpg /usr/share/nginx/html/maintenance_art.jpg
 
 # Копируем оригинальные ассеты сайта (пешка, фавиконка, цитаты, шрифты Ubuntu)
@@ -14,8 +15,9 @@ COPY public/quotes/lichess_quotes.json /usr/share/nginx/html/quotes/lichess_quot
 COPY src/assets/fonts/Ubuntu-Variable.woff2 /usr/share/nginx/html/fonts/Ubuntu-Variable.woff2
 COPY src/assets/fonts/Ubuntu-Italic-Variable.woff2 /usr/share/nginx/html/fonts/Ubuntu-Italic-Variable.woff2
 
-# Конфиг Nginx для режима техработ
+# Конфиг Nginx и заголовки безопасности для режима техработ
 COPY maintenance/nginx.conf /etc/nginx/conf.d/default.conf
+COPY security-headers.conf /etc/nginx/security-headers.conf
 
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
