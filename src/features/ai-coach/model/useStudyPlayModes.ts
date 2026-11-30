@@ -19,29 +19,27 @@ export interface StudyPlayModeHost {
 }
 
 /**
- * Manages AI Study 3.0 silent `$0` Bot Auto-Reply (`mozero` / `maia_1700` / `maia_2200`)
+ * Manages AI Study 3.0 silent `$0` Bot Auto-Reply (`mozero`)
  * and `first_move: 'bot'` drill openings with zero automatic LLM wake-ups.
  */
 export function useStudyPlayModes(host: StudyPlayModeHost) {
   const playMode = ref<StudyPlayMode>('study')
   const playerColor = ref<StudySideColor>('white')
-  const engineProfile = ref<StudyEngineProfile>('maia_1700')
+  const engineProfile = ref<StudyEngineProfile>('mozero')
   const isBotThinking = ref(false)
 
   const isBotAutoReplyActive = computed(() => playMode.value === 'sparring')
 
   function syncModeFromChapter(chapter: StudyChapterRecord): void {
-    const meta = chapter.metadata ?? {}
     playMode.value = chapter.play_mode === 'sparring' ? 'sparring' : 'study'
     playerColor.value = chapter.user_color ?? chapter.orientation ?? 'white'
-    engineProfile.value =
-      meta.engine_profile ?? (chapter.chapter_kind === 'drill' ? 'mozero' : 'maia_1700')
+    engineProfile.value = 'mozero'
   }
 
   function resetPlayMode(): void {
     playMode.value = 'study'
     playerColor.value = 'white'
-    engineProfile.value = 'maia_1700'
+    engineProfile.value = 'mozero'
     isBotThinking.value = false
   }
 

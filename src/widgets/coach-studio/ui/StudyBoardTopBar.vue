@@ -15,19 +15,9 @@ const studyStore = useCoachStudyStore()
 
 const PROFILE_LABELS: Record<StudyEngineProfile, string> = {
   mozero: 'mozero',
-  maia_1500: 'Maia 1500',
-  maia_1700: 'Maia 1700',
-  maia_1900: 'Maia 1900',
-  maia_2200: 'Maia 2200',
 }
 
-const availableProfiles = computed<StudyEngineProfile[]>(() => {
-  const current = studyStore.engineProfile
-  if (STUDY_BOT_PROFILES.includes(current)) {
-    return [...STUDY_BOT_PROFILES]
-  }
-  return [...STUDY_BOT_PROFILES, current]
-})
+const availableProfiles = computed<StudyEngineProfile[]>(() => [...STUDY_BOT_PROFILES])
 
 const titleText = computed(() => {
   if (studyStore.activeChapter) {
@@ -71,6 +61,7 @@ const handleProfileChange = (ev: Event) => {
     <!-- Silent $0 Bot Auto-Reply Controls -->
     <div class="flex shrink-0 items-center gap-1.5">
       <select
+        v-if="availableProfiles.length > 1"
         :value="studyStore.engineProfile"
         :aria-label="t('pages.study.botProfileLabel')"
         :title="t('pages.study.botProfileLabel')"
