@@ -14,6 +14,7 @@ const isSaving = ref(false)
 const shouldShow = computed(() => {
   if (authStore.isLoading) return false
   if (!authStore.isAuthenticated || !authStore.userProfile) return false
+  if (!authStore.isClubMember) return false
   return !authStore.userProfile.language
 })
 

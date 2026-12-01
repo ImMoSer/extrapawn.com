@@ -295,7 +295,7 @@ export const usePreferencesStore = defineStore('preferences', () => {
   }
 
   async function fetchBackend() {
-    if (!authStore.isAuthenticated) {
+    if (!authStore.isAuthenticated || !authStore.isClubMember) {
       return
     }
     try {
@@ -396,7 +396,7 @@ export const usePreferencesStore = defineStore('preferences', () => {
         updateDto.coach,
     )
 
-    if (authStore.isAuthenticated && hasBackendFields) {
+    if (authStore.isAuthenticated && authStore.isClubMember && hasBackendFields) {
       if (saveTimeout) {
         window.clearTimeout(saveTimeout)
       }
@@ -445,18 +445,18 @@ export const usePreferencesStore = defineStore('preferences', () => {
 
   async function initialize() {
     preferences.value = loadLocal()
-    if (authStore.isAuthenticated) {
+    if (authStore.isAuthenticated && authStore.isClubMember) {
       await fetchBackend()
     }
     isLoaded.value = true
   }
 
   watch(
-    () => authStore.isAuthenticated,
-    async (isAuthenticated) => {
-      if (isAuthenticated && isLoaded.value) {
+    () => authStore.isAuthenticated && authStore.isClubMember,
+    async (canSyncBackend) => {
+      if (canSyncBackend && isLoaded.value) {
         await fetchBackend()
-      } else if (!isAuthenticated) {
+      } else if (!authStore.isAuthenticated) {
         preferences.value = loadLocal()
       }
     },

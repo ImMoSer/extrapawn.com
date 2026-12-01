@@ -42,6 +42,12 @@ export const useAuthStore = defineStore('auth', () => {
     return role === 'developer' || role === 'owner'
   })
   const isOwner = computed<boolean>(() => userRole.value === 'owner')
+  const isClubMember = computed<boolean>(() => userProfile.value?.clubMember === true)
+  const clubNextSyncAt = computed<number | null>(() =>
+    typeof userProfile.value?.clubNextSyncAt === 'number'
+      ? userProfile.value.clubNextSyncAt
+      : null,
+  )
 
   function restoreFromStorage() {
     try {
@@ -99,12 +105,17 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function initialize(): Promise<boolean> {
     restoreFromStorage()
-    if (userProfile.value && isAuthenticated.value) {
+    if (userProfile.value && isAuthenticated.value && userProfile.value.clubMember === true) {
       void checkSession()
       return true
     }
     await checkSession()
     return isAuthenticated.value
+  }
+
+  async function recheckClubStatus(): Promise<boolean> {
+    await checkSession()
+    return isClubMember.value
   }
 
   async function login(
@@ -195,6 +206,8 @@ export const useAuthStore = defineStore('auth', () => {
     canAccessCourses,
     isDeveloper,
     isOwner,
+    isClubMember,
+    clubNextSyncAt,
     getUserProfile,
     getIsAuthenticated,
     getIsLoading,
@@ -205,6 +218,7 @@ export const useAuthStore = defineStore('auth', () => {
     acceptTerms,
     startAccountDeletion,
     checkSession,
+    recheckClubStatus,
     clearAuthDataLocal,
   }
 })

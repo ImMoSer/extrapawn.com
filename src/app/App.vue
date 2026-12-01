@@ -1,6 +1,7 @@
 <!-- src/app/App.vue -->
 <script setup lang="ts">
 import { useGameStore } from '@/entities/game'
+import { useAuthStore } from '@/entities/user'
 import { LanguageInitModal, LegalConsentModal, SettingsMenu } from '@/features/settings'
 import { useViewportMode } from '@/shared/lib/layout/useViewportMode'
 import { usePwaInstall } from '@/shared/lib/pwa/usePwaInstall'
@@ -18,8 +19,32 @@ import AppUpdateNotifier from './ui/AppUpdateNotifier.vue'
 
 const route = useRoute()
 const { t, locale } = useI18n()
+const authStore = useAuthStore()
 const { isDesktopShell } = useViewportMode()
 const { canInstall, promptInstall } = usePwaInstall()
+
+watch(
+  [
+    () => authStore.isLoading,
+    () => authStore.isAuthenticated,
+    () => authStore.isClubMember,
+    () => route.fullPath,
+  ],
+  ([isLoading, isAuthenticated, isClubMember]) => {
+    const requiresAuth = Boolean(route.meta.requiresAuth) && route.name !== 'user-cabinet-public'
+    if (!isLoading && isAuthenticated && !isClubMember && requiresAuth) {
+      const gameStore = useGameStore()
+      if (gameStore.isGameActive) {
+        gameStore.stop()
+      }
+      if (route.path !== '/' && route.path !== '/login') {
+        localStorage.setItem('redirect_after_login', route.fullPath)
+      }
+      window.location.assign('/')
+    }
+  },
+  { immediate: true },
+)
 
 async function handleInstallApp(): Promise<void> {
   const accepted = await promptInstall()

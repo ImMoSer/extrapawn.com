@@ -227,6 +227,12 @@ router.beforeEach(async (to, from) => {
     return false
   }
 
+  if (requiresAuth && isAuthenticated && !authStore.isClubMember) {
+    localStorage.setItem('redirect_after_login', to.fullPath)
+    window.location.assign('/')
+    return false
+  }
+
   if (to.meta.requiresOwner && !authStore.isOwner) {
     return { name: 'welcome' }
   }

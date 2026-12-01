@@ -38,9 +38,6 @@ async function boot() {
   const authStore = useAuthStore(pinia)
   await authStore.initialize()
 
-  const preferencesStore = usePreferencesStore(pinia)
-  await preferencesStore.initialize()
-
   // Branch A: User not logged in -> Show minimal Login Screen (except on public shareable routes)
   const isPublicShareRoute =
     /^\/legal\/?$/i.test(window.location.pathname) ||
@@ -65,6 +62,26 @@ async function boot() {
     loginApp.mount('#app')
     return
   }
+
+  // Branch A2: Authenticated, but not a member of the xtrapawn Lichess club -> Show Club Gate
+  if (authStore.isAuthenticated && !authStore.isClubMember && !isPublicShareRoute) {
+    if (window.location.pathname !== '/' && window.location.pathname !== '/login') {
+      localStorage.setItem(
+        'redirect_after_login',
+        window.location.pathname + window.location.search + window.location.hash,
+      )
+    }
+
+    const ClubGateApp = (await import('./ClubGateApp.vue')).default
+    const clubGateApp = createApp(ClubGateApp)
+    clubGateApp.use(pinia)
+    clubGateApp.use(i18n)
+    clubGateApp.mount('#app')
+    return
+  }
+
+  const preferencesStore = usePreferencesStore(pinia)
+  await preferencesStore.initialize()
 
   // Branch B: User is logged in -> Load the full application
   // Phase 2: Application Assembly (Heavy Imports)

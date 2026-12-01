@@ -705,6 +705,24 @@
       "welcomeText": "Your ultimate laboratory for chess training and deep analysis. Log in via Lichess to access all professional features.",
       "accountDeletedTitle": "Account Deleted",
       "accountDeletedText": "Your account and all associated data have been permanently erased from our database. You can sign in again with Lichess to start fresh."
+    },
+    "clubGate": {
+      "title": "Club Membership Required",
+      "subtitle": "Access to ExtraPawn is reserved for members of our EXTRAPAWN club on Lichess.",
+      "reviewInfo": "Submit a join request on Lichess — requests are reviewed within 72 hours (usually the same day). The member list updates every 60 minutes.",
+      "nextSyncMinutes": "Next roster sync in ~{minutes} min.",
+      "joinBtn": "Join Club",
+      "checkBtn": "Check Access",
+      "checkingBtn": "Checking...",
+      "stillPendingStatus": "Membership in the xtrapawn club is not confirmed yet. If your request was just approved, please wait for the next sync.",
+      "checkErrorStatus": "Failed to verify status. Please try again.",
+      "clubHomepage": "Club Homepage",
+      "logoutBtn": "Log out",
+      "deleteAccountTrigger": "Delete Account",
+      "deleteConfirmText": "Your account and associated data will be erased after Lichess confirmation.",
+      "deleteConfirmBtn": "Delete",
+      "deleteCancelBtn": "Cancel",
+      "deleteErrorStatus": "Could not start account deletion."
     }
   },
   "features": {

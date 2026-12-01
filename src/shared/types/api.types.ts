@@ -64,6 +64,9 @@ export interface UserSessionProfile extends LichessUserProfile {
   language?: string | null
   termsAcceptedAt?: string | null
   validatedAt?: number
+  clubMember?: boolean
+  clubCheckedAt?: string | null
+  clubNextSyncAt?: number | null
 }
 
 export interface AuthState {

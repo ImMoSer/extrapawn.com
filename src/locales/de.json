@@ -705,6 +705,24 @@
       "welcomeText": "Dein ultimatives Labor für Schachtraining und Tiefenanalyse. Melde dich über Lichess an, um alle Profi-Funktionen zu nutzen.",
       "accountDeletedTitle": "Konto gelöscht",
       "accountDeletedText": "Dein Konto und alle zugehörigen Daten wurden vollständig aus unserer Datenbank entfernt. Du kannst dich jederzeit erneut über Lichess anmelden und bei null starten."
+    },
+    "clubGate": {
+      "title": "Club-Mitgliedschaft nötig",
+      "subtitle": "Der Zugang zu ExtraPawn steht Mitgliedern unseres Lichess-Clubs EXTRAPAWN offen.",
+      "reviewInfo": "Sende eine Beitrittsanfrage auf Lichess — sie wird innerhalb von 72 Stunden (meist am selben Tag) geprüft. Die Mitgliederliste wird alle 60 Minuten aktualisiert.",
+      "nextSyncMinutes": "Nächste Aktualisierung in ~{minutes} Min.",
+      "joinBtn": "Club beitreten",
+      "checkBtn": "Prüfen",
+      "checkingBtn": "Prüfe...",
+      "stillPendingStatus": "Die Mitgliedschaft im Club xtrapawn ist noch nicht bestätigt. Falls deine Anfrage gerade erst bestätigt wurde, warte bitte auf die nächste Aktualisierung.",
+      "checkErrorStatus": "Status konnte nicht geprüft werden. Bitte erneut versuchen.",
+      "clubHomepage": "Club-Startseite",
+      "logoutBtn": "Abmelden",
+      "deleteAccountTrigger": "Konto löschen",
+      "deleteConfirmText": "Dein Konto und zugehörige Daten werden nach Bestätigung über Lichess gelöscht.",
+      "deleteConfirmBtn": "Löschen",
+      "deleteCancelBtn": "Abbrechen",
+      "deleteErrorStatus": "Kontolöschung konnte nicht gestartet werden."
     }
   },
   "features": {
